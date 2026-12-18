@@ -7,8 +7,8 @@ function validateForm() {
   return true;
 }
 
-const validUser = "admin";
-const validPass = "1234";
+const validUser = "validUser";
+const validPass = "....5";
 let toggleNavStatus = false;
 
 function showModal() {
