@@ -7,25 +7,12 @@ function validateForm() {
   return true;
 }
 
-const loginForm = document.getElementById("login-form");
-const feedback = document.getElementById("feedbackMessage");
-const usernameInput = document.getElementById("uname");
-const passwordInput = document.getElementById("pwd");
-const errorModal = document.querySelector(".modal");
-const closeModalBtn = document.querySelector(".modal .btn");
-const sidebar = document.querySelector(".nav-sidebar");
-const sidebarUl = document.querySelector(".nav-sidebar ul");
-const toggleBtn = document.querySelector(".btn-toggle-nav");
-
 const validUser = "admin";
 const validPass = "1234";
 let toggleNavStatus = false;
 
-if (errorModal) {
-  errorModal.style.display = "none";
-}
-
 function showModal() {
+  const errorModal = document.querySelector(".modal");
   if (errorModal) {
     errorModal.style.display = "block";
     errorModal.classList.add("show");
@@ -33,6 +20,7 @@ function showModal() {
 }
 
 function dismissModal() {
+  const errorModal = document.querySelector(".modal");
   if (errorModal) {
     errorModal.style.display = "none";
     errorModal.classList.remove("show");
@@ -43,6 +31,10 @@ function validateLogin(event) {
   if (event) {
     event.preventDefault();
   }
+
+  const usernameInput = document.getElementById("uname");
+  const passwordInput = document.getElementById("pwd");
+  const feedback = document.getElementById("feedbackMessage");
 
   const username = usernameInput ? usernameInput.value.trim() : "";
   const password = passwordInput ? passwordInput.value.trim() : "";
@@ -68,23 +60,10 @@ function validateLogin(event) {
   }
 }
 
-if (loginForm) {
-  loginForm.addEventListener("submit", validateLogin);
-}
-
-if (closeModalBtn) {
-  closeModalBtn.addEventListener("click", dismissModal);
-}
-
-if (errorModal) {
-  errorModal.addEventListener("click", function (event) {
-    if (event.target === errorModal) {
-      dismissModal();
-    }
-  });
-}
-
 function toggleNav() {
+  const sidebar = document.querySelector(".nav-sidebar");
+  const sidebarUl = document.querySelector(".nav-sidebar ul");
+
   if (!sidebar || !sidebarUl) return;
 
   if (toggleNavStatus === false) {
@@ -99,3 +78,26 @@ function toggleNav() {
     toggleNavStatus = false;
   }
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+  const loginForm = document.getElementById("login-form");
+  const errorModal = document.querySelector(".modal");
+  const closeModalBtn = document.querySelector(".modal .btn");
+
+  if (errorModal) {
+    errorModal.style.display = "none";
+    errorModal.addEventListener("click", function (event) {
+      if (event.target === errorModal) {
+        dismissModal();
+      }
+    });
+  }
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", validateLogin);
+  }
+
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", dismissModal);
+  }
+});
