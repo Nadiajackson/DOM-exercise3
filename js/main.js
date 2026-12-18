@@ -21,7 +21,6 @@ const validUser = "admin";
 const validPass = "1234";
 let toggleNavStatus = false;
 
-// Hide modal on initial load to match your current CSS
 if (errorModal) {
   errorModal.style.display = "none";
 }
